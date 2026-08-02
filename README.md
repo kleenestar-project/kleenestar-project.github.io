@@ -51,6 +51,10 @@ This repository is part of **KleeneStar**, a private, non-commercial open-source
 - Legal pages: [Legal Notice](https://github.com/kleenestar-project/.github/blob/main/docs/legal-notice.md) & [Privacy Policy](https://github.com/kleenestar-project/.github/blob/main/docs/privacy-policy.md)
 - Organization: [github.com/kleenestar-project](https://github.com/kleenestar-project)
 
+## AI transparency notice
+
+Parts of this software, its documentation, and its assets were created with the assistance of AI-based tools, including large language models. AI-assisted contributions are reviewed by the project maintainer before they are included.
+
 ---
 
 Help shape the public face of **KleeneStar** — one paragraph, one section, one pixel at a time.
