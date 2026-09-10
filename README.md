@@ -8,7 +8,7 @@ This repository contains the HTML, CSS, and JavaScript for the single-page site 
 
 ## About KleeneStar
 
-**KleeneStar** is a private, non-commercial open-source initiative for structured management of knowledge, processes, and digital assets. Built on the [WebExpress-Framework](https://github.com/webexpress-framework), it offers a plugin-based architecture that empowers organizations and individuals to create distributed, privacy-conscious applications with full control over infrastructure.
+**KleeneStar** (/ˈkleɪni stɑːr/) is a private, non-commercial open-source initiative for structured management of knowledge, processes, and digital assets. Built on the [WebExpress-Framework](https://github.com/webexpress-framework), it offers a plugin-based architecture that empowers organizations and individuals to create distributed, privacy-conscious applications with full control over infrastructure.
 
 **What we stand for:**
 
