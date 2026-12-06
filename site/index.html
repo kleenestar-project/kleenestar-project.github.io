@@ -542,6 +542,7 @@
       font-size: 13px;
       color: var(--orange-deep);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      overflow-wrap: anywhere;
     }
 
     /* ==========================================================
@@ -797,7 +798,7 @@
   <div class="container">
     <h2>Roadmap</h2>
     <p class="lead">
-      The roadmap below mirrors the strategic plan from the KleeneStar concept document. The 0.0.2-alpha release, extending the structural foundation with WebExpress 0.0.11-alpha compatibility, is complete. The current 0.0.3-alpha release migrates KleeneStar to WebExpress 2.0.0-alpha for a more modern, performant, and consistent user experience.
+      The roadmap below mirrors the strategic plan from the KleeneStar concept document. The 0.0.2-alpha release, extending the structural foundation with WebExpress 0.0.11-alpha compatibility, the 0.0.3-alpha release, migrating KleeneStar to WebExpress 2.0.0-alpha, and the 0.0.4-alpha release, completing the functionality, are finished. The current 0.0.5-alpha release focuses on improved workflows, completion, and bug fixing.
     </p>
 
     <div class="timeline">
@@ -819,10 +820,22 @@
         <p>Integrates the new dashboard, kanban, scrum, workflow editor, and formula editor components provided by WebExpress 0.0.11-alpha with the existing structural foundation. The first step beyond the alpha foundation toward interactive, user-facing functionality.</p>
       </div>
 
-      <div class="timeline-item current">
-        <span class="timeline-tag">Current - 0.0.3-alpha</span>
+      <div class="timeline-item done">
+        <span class="timeline-tag">Completed - 0.0.3-alpha</span>
         <h3>Migration to WebExpress 2.0.0-alpha with improved interface</h3>
         <p>Switch to the next WebExpress generation: modernised UI components, overhauled dashboard engine, optimised data binding, and a more consistent design system across all modules.</p>
+      </div>
+
+      <div class="timeline-item done">
+        <span class="timeline-tag">Completed - 0.0.4-alpha</span>
+        <h3>Completing the functionality</h3>
+        <p>Main focus on completing the functions of the individual modules, building on the WebExpress 2.0.0-alpha migration.</p>
+      </div>
+
+      <div class="timeline-item current">
+        <span class="timeline-tag">Current - 0.0.5-alpha</span>
+        <h3>Improved workflows, completion, and bug fixing</h3>
+        <p>Streamlines everyday workflows, closes the remaining functional gaps, and eliminates defects found during the alpha phase.</p>
       </div>
 
       <div class="timeline-item future">
@@ -844,14 +857,14 @@
   <div class="container">
     <h2>Getting Started</h2>
     <p class="lead">
-      KleeneStar is currently at <strong>0.0.3-alpha</strong>. The current milestone migrates the platform to WebExpress 2.0.0-alpha with a modernised user interface and improved platform consistency.
+      KleeneStar is currently at <strong>0.0.5-alpha</strong>. The current milestone improves workflows, completes remaining functionality, and fixes defects. The quickest way to run it is as a container on a 64-bit Linux server (amd64 or arm64).
     </p>
 
     <ol class="steps">
-      <li>Clone the platform repository: <code>git clone https://github.com/kleenestar-project/KleeneStar.git</code></li>
-      <li>Install dependencies: <code>dotnet restore</code></li>
-      <li>Run with the default SQLite database: <code>dotnet run</code></li>
-      <li>Open <code>http://localhost:5000</code> in your browser</li>
+      <li>Install the container as root; Docker Engine and the Compose plugin are set up if missing: <code>curl -fsSL https://raw.githubusercontent.com/kleenestar-project/KleeneStar/master/docker/install.sh | sudo bash -s -- rschwarzer/kleenestar:alpha</code></li>
+      <li>Open <code>http://&lt;hostname&gt;/</code> in your browser (set <code>KLEENESTAR_PORT</code> for another port)</li>
+      <li>Sign in as <code>admin</code> with the password <code>kleenestar</code> and change the password</li>
+      <li>Update by running the installer again, or with <code>cd /opt/kleenestar &amp;&amp; sudo docker compose pull &amp;&amp; sudo docker compose up -d</code></li>
       <li>Configure external identity providers via <code>IdentityManager</code> (LDAP, AD, OIDC, SAML)</li>
     </ol>
   </div>
@@ -934,7 +947,7 @@
     <div>
       <a href="imprint.html">Imprint</a>
       <a href="privacy.html">Privacy</a>
-      <span class="footer-note" style="margin-left:18px;">v0.0.3-alpha (WebExpress 2.0.0-alpha) - .NET - WebExpress</span>
+      <span class="footer-note" style="margin-left:18px;">v0.0.5-alpha (WebExpress 2.0.0-alpha) - .NET - WebExpress</span>
     </div>
   </div>
 </footer>
