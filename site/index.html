@@ -345,7 +345,21 @@
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--line-soft);
+      background: var(--bg-soft);
     }
+    .video-consent {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .video-consent p { max-width: 480px; font-size: 14px; }
+    .video-consent a { color: var(--orange); text-decoration: none; font-size: 14px; }
     .video-embed iframe {
       position: absolute;
       inset: 0;
@@ -706,12 +720,13 @@
     <p class="lead" style="margin-bottom:0;">
       The name is derived from the <em>Kleene star</em> of formal language theory, a mathematical operator that enables arbitrary repetition. This metaphor symbolises the platform's core idea: to systematically connect elements (data, objects, modules) and enable flexible composition, so that complex structures and processes can emerge from simple building blocks.
     </p>
-    <div class="video-embed">
-      <iframe src="https://www.youtube-nocookie.com/embed/RACTMfgzmJ4" title="KleeneStar video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <div class="video-embed" data-video-id="RACTMfgzmJ4">
+      <div class="video-consent">
+        <p>Playing this video loads content from YouTube (youtube-nocookie.com) and transmits your IP address to Google. Nothing is loaded until you click.</p>
+        <button type="button" class="btn btn-outline video-load">Load video</button>
+        <a href="https://youtu.be/RACTMfgzmJ4" target="_blank" rel="noopener">Watch on YouTube</a>
+      </div>
     </div>
-    <p style="margin-top:12px;font-size:14px;"><a href="https://youtu.be/RACTMfgzmJ4" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:none;">Watch on YouTube</a></p>
-
-
   </div>
 </section>
 
@@ -977,12 +992,20 @@
 
 </body>
 <script>
-// YouTube requires an HTTP Referer; pages opened via file:// have none (error 153).
+// Load the YouTube player only after an explicit click (no automatic third-party requests).
 (function() {
-  if (location.protocol !== 'http:' && location.protocol !== 'https:') {
-    var box = document.querySelector('.video-embed');
-    if (box) box.remove();
-  }
+  var box = document.querySelector('.video-embed');
+  var btn = box && box.querySelector('.video-load');
+  if (!btn) return;
+  btn.addEventListener('click', function() {
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(box.dataset.videoId) + '?autoplay=1';
+    frame.title = 'KleeneStar video';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    box.replaceChildren(frame);
+  });
 })();
 </script>
 <script>
