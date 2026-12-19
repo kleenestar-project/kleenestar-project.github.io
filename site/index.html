@@ -337,6 +337,23 @@
     }
     section p { margin-bottom: 8px; color: var(--ink-mid); }
 
+    .video-embed {
+      position: relative;
+      max-width: 800px;
+      aspect-ratio: 16 / 9;
+      margin-top: 36px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line-soft);
+    }
+    .video-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
     /* ==========================================================
        ARCHITECTURE
        ========================================================== */
@@ -689,6 +706,12 @@
     <p class="lead" style="margin-bottom:0;">
       The name is derived from the <em>Kleene star</em> of formal language theory, a mathematical operator that enables arbitrary repetition. This metaphor symbolises the platform's core idea: to systematically connect elements (data, objects, modules) and enable flexible composition, so that complex structures and processes can emerge from simple building blocks.
     </p>
+    <div class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/RACTMfgzmJ4" title="KleeneStar video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <p style="margin-top:12px;font-size:14px;"><a href="https://youtu.be/RACTMfgzmJ4" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:none;">Watch on YouTube</a></p>
+
+
   </div>
 </section>
 
@@ -953,6 +976,15 @@
 </footer>
 
 </body>
+<script>
+// YouTube requires an HTTP Referer; pages opened via file:// have none (error 153).
+(function() {
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') {
+    var box = document.querySelector('.video-embed');
+    if (box) box.remove();
+  }
+})();
+</script>
 <script>
 (function() {
   function init() {
