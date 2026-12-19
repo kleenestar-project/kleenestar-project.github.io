@@ -358,7 +358,25 @@
       padding: 24px;
       text-align: center;
     }
-    .video-consent p { max-width: 480px; font-size: 14px; }
+    .video-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .video-consent-box {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      max-width: 520px;
+      padding: 20px 24px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 12px;
+    }
+    .video-consent p { max-width: 480px; font-size: 14px; margin: 0; }
     .video-consent a { color: var(--orange); text-decoration: none; font-size: 14px; }
     .video-embed iframe {
       position: absolute;
@@ -722,9 +740,12 @@
     </p>
     <div class="video-embed" data-video-id="RACTMfgzmJ4">
       <div class="video-consent">
-        <p>Playing this video loads content from YouTube (youtube-nocookie.com) and transmits your IP address to Google. Nothing is loaded until you click.</p>
-        <button type="button" class="btn btn-outline video-load">Load video</button>
-        <a href="https://youtu.be/RACTMfgzmJ4" target="_blank" rel="noopener">Watch on YouTube</a>
+        <img src="assets/img/banner-alt.png" alt="" class="video-poster" loading="lazy">
+        <div class="video-consent-box">
+          <p>Playing this video loads content from YouTube (youtube-nocookie.com) and transmits your IP address to Google. Nothing is loaded until you click.</p>
+          <button type="button" class="btn btn-outline video-load">Load video</button>
+          <a href="https://youtu.be/RACTMfgzmJ4" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
       </div>
     </div>
   </div>
