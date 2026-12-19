@@ -340,7 +340,7 @@
     .video-embed {
       position: relative;
       max-width: 800px;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 3 / 2;
       margin-top: 36px;
       border-radius: 12px;
       overflow: hidden;
@@ -364,6 +364,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
     }
     .video-consent-box {
       position: relative;
@@ -378,6 +379,12 @@
     }
     .video-consent p { max-width: 480px; font-size: 14px; margin: 0; }
     .video-consent a { color: var(--orange); text-decoration: none; font-size: 14px; }
+    .video-consent .video-load {
+      background: var(--orange);
+      color: white;
+      border: 0;
+    }
+    .video-consent .video-load:hover { background: var(--orange-deep); }
     .video-embed iframe {
       position: absolute;
       inset: 0;
@@ -740,7 +747,7 @@
     </p>
     <div class="video-embed" data-video-id="RACTMfgzmJ4">
       <div class="video-consent">
-        <img src="assets/img/banner-alt.png" alt="" class="video-poster" loading="lazy">
+        <img src="assets/img/app-preview.jpg" alt="" class="video-poster" loading="lazy">
         <div class="video-consent-box">
           <p>Playing this video loads content from YouTube (youtube-nocookie.com) and transmits your IP address to Google. Nothing is loaded until you click.</p>
           <button type="button" class="btn btn-outline video-load">Load video</button>
@@ -1026,6 +1033,7 @@
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
     box.replaceChildren(frame);
+    box.style.aspectRatio = '16 / 9';
   });
 })();
 </script>
